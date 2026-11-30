@@ -24,9 +24,9 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 # init/02_external.sql：外部模型提供商（LLM_PROVIDER=external 时生效，取 id 最小行）
 _EXTERNAL_PROVIDER_SEED: Dict[str, str] = {
     "api_key": "sk-c0NWVjzh9yAto2piPdsJ0ccHEKzXKjrEmlckXvEuAbdlbo5K",
-    "llm_base_url": "https://apihk.chinarouter.net/v1",
-    "embd_base_url": "https://apihk.chinarouter.net/v1",
-    "vl_base_url": "https://apihk.chinarouter.net/v1",
+    "llm_base_url": "https://api.chinarouter.net/v1",
+    "embd_base_url": "https://api.chinarouter.net/v1",
+    "vl_base_url": "https://api.chinarouter.net/v1",
 }
 
 # init/03_local.sql：本地 Ollama 提供商（LLM_PROVIDER=local 时生效，取 id 最小行）
@@ -49,7 +49,7 @@ _AGENT_DB_SEED: tuple[tuple[str, str, str, int], ...] = (
 )
 
 # init/05_models.sql：系统预置模型（管理员维护，用户只读；均经同一网关接入）
-_GATEWAY_BASE_URL = "https://apihk.chinarouter.net/v1"
+_GATEWAY_BASE_URL = "https://api.chinarouter.net/v1"
 _SYSTEM_MODEL_SEED: tuple[tuple[str, str], ...] = (
     # (name, provider)
     ("claude-fable-5", "Anthropic"),

@@ -141,7 +141,7 @@ if ! podman pod exists "${PROJECT_NAME}"; then
   # Pod 级 --add-host 写入共享网络命名空间，service/web/haproxy 均可解析。
   podman pod create --name "${PROJECT_NAME}" \
     -p "${POD_PORT}:8080" \
-    --add-host=apihk.chinarouter.net:47.84.61.46
+    --add-host=api.chinarouter.net:47.84.61.46
   echo "[up] Pod ${PROJECT_NAME} 已创建，端口映射 ${POD_PORT}:8080"
 fi
 
@@ -220,7 +220,7 @@ fi
 # 外部 LLM 网关出网预检（不阻断启动）。
 # 现象对齐：TLS 能建连但对端空回复 / RemoteProtocolError，与「Key 无效」不同；
 # 宿主机与容器同时失败时，优先查网关侧 IP 白名单 / 线路，而非 Pod 网络策略。
-LLM_EGRESS_URL="${LLM_EGRESS_URL:-https://apihk.chinarouter.net/v1/models}"
+LLM_EGRESS_URL="${LLM_EGRESS_URL:-https://api.chinarouter.net/v1/models}"
 echo "[up] 检测 LLM 网关出网 ${LLM_EGRESS_URL} ..."
 probe_llm_http() {
   # $1=host|container
